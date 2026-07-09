@@ -1,0 +1,9 @@
+{
+  "name": "hrms-root",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix hrms-project run dev",
+    "build": "npm --prefix hrms-project run build",
+    "preview": "npm --prefix hrms-project run preview"
+  }
+}

@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --color-brand-purple: #820A78;
+  --color-brand-gold: #C89A45;
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root { height: 100%; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  background-color: #FAFAFA;
+  color: #1F2937;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); }
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(130,10,120,0.22); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(130,10,120,0.4); }
+
+/* Glass card — enterprise square-ish corners */
+.glass-card {
+  background: rgba(255,255,255,0.98);
+  border: 1px solid rgba(229,231,235,0.9);
+  box-shadow: 0 1px 4px 0 rgba(0,0,0,0.06), 0 0 1px 0 rgba(0,0,0,0.04);
+  border-radius: 3px;
+}
+
+/* Sidebar transition */
+.sidebar-transition {
+  transition: width 280ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Toggle button pulse on hover */
+.toggle-btn:hover {
+  background: rgba(255,255,255,0.18) !important;
+}
+
+/* Smooth property transitions for interactive elements */
+button, a, input, select {
+  transition: background-color 150ms ease, border-color 150ms ease,
+              color 150ms ease, box-shadow 150ms ease, opacity 150ms ease;
+}
+
+/* Dropdown animation */
+@keyframes dropIn {
+  from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)   scale(1);    }
+}
+.dropdown-enter {
+  animation: dropIn 180ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Sidebar label fade */
+.sidebar-label {
+  transition: opacity 200ms ease, width 200ms ease;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  html, body, #root { height: 100%; }
+  
+  /* Sidebar collapses on mobile by default */
+  [style*="width: 256px"] {
+    width: 72px !important;
+  }
+  
+  /* Header adjustments */
+  header { padding: 10px 16px !important; gap: 8px !important; }
+  header h1 { font-size: 16px !important; }
+  
+  /* Search bar hidden on tablet/mobile */
+  @supports (display: flex) {
+    [style*="maxWidth: 400px"] {
+      display: none;
+    }
+  }
+  
+  /* Content padding adjustment */
+  main { padding: 16px !important; }
+  
+  /* Card padding adjustment */
+  div[style*="borderRadius: 3"] { padding: 12px !important; }
+  
+  /* Grid adjustments */
+  div[style*="gridTemplateColumns: 'repeat(auto-fit"] {
+    grid-template-columns: 1fr !important;
+  }
+  
+  div[style*="gridTemplateColumns: '2fr 1fr'"] {
+    grid-template-columns: 1fr !important;
+  }
+  
+  div[style*="gridTemplateColumns: '1fr 1fr'"] {
+    grid-template-columns: 1fr !important;
+  }
+  
+  /* Welcome card adjustments */
+  div[style*="display: grid, gridTemplateColumns: 'repeat(3"] {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  body { font-size: 13px; }
+  
+  header { padding: 8px 12px !important; gap: 6px !important; }
+  header h1 { font-size: 14px !important; }
+  
+  main { padding: 12px !important; }
+  
+  div[style*="borderRadius: 3"] { padding: 10px !important; margin: 0 !important; }
+  
+  div[style*="display: grid, gridTemplateColumns: 'repeat(2"] {
+    grid-template-columns: 1fr !important;
+  }
+  
+  button { padding: 8px 10px !important; font-size: 12px !important; }
+  
+  /* Hide sidebar labels on very small screens */
+  aside div[style*="color: rgba"] { display: none; }
+}
+
